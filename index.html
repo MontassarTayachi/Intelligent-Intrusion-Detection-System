@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Swiftcart - Portfolio Project</title>
+    <title>Système de Détection d'Intrus Intelligent</title>
     <style>
         * {
             margin: 0;
@@ -11,472 +11,344 @@
             box-sizing: border-box;
         }
 
+        :root {
+            --primary-color: #667eea;
+            --secondary-color: #764ba2;
+            --accent-color: #f093fb;
+            --dark-bg: #1a1a2e;
+            --card-bg: #16213e;
+            --text-light: #ffffff;
+            --text-gray: #a0aec0;
+            --success-color: #48bb78;
+            --warning-color: #ed8936;
+        }
+
         body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--dark-bg) 0%, var(--card-bg) 100%);
+            color: var(--text-light);
             line-height: 1.6;
-            color: #1a1a1a;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             min-height: 100vh;
         }
 
-        /* Language Selector */
-        .language-selector {
-            position: fixed;
-            top: 2rem;
-            right: 2rem;
-            z-index: 1000;
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            border-radius: 50px;
-            padding: 8px;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            display: flex;
-            gap: 4px;
-        }
-
-        .lang-btn {
-            padding: 10px 18px;
-            border: none;
-            background: transparent;
-            border-radius: 25px;
-            cursor: pointer;
-            font-weight: 600;
-            font-size: 14px;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            color: #64748b;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .lang-btn.active {
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            color: white;
-            transform: scale(1.05);
-        }
-
-        .lang-btn:hover:not(.active) {
-            background: rgba(102, 126, 234, 0.1);
-            color: #667eea;
-        }
-
-        /* Main Container */
         .container {
             max-width: 1200px;
             margin: 0 auto;
-            padding: 0 2rem;
+            padding: 0 20px;
         }
 
-        /* Hero Section */
-        .hero {
-            padding: 6rem 0 4rem;
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            padding: 2rem 0;
             text-align: center;
-            color: white;
-        }
-
-        .hero h1 {
-            font-size: clamp(2.5rem, 5vw, 4rem);
-            font-weight: 800;
-            margin-bottom: 1rem;
-            background: linear-gradient(45deg, #fff, #e2e8f0);
-            background-clip: text;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-        }
-
-        .hero .subtitle {
-            font-size: 1.5rem;
-            margin-bottom: 2rem;
-            opacity: 0.9;
-            font-weight: 300;
-        }
-
-        .hero .tech-stack {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 1rem;
-            margin-top: 2rem;
-        }
-
-        .tech-badge {
-            background: rgba(255, 255, 255, 0.2);
-            backdrop-filter: blur(10px);
-            padding: 0.5rem 1rem;
-            border-radius: 25px;
-            font-size: 0.9rem;
-            font-weight: 500;
-            border: 1px solid rgba(255, 255, 255, 0.3);
-        }
-
-        /* Content Section */
-        .content {
-            background: white;
-            border-radius: 2rem 2rem 0 0;
-            margin-top: 4rem;
-            padding: 4rem 0;
-            box-shadow: 0 -20px 60px rgba(0, 0, 0, 0.1);
-        }
-
-        .section {
-            margin-bottom: 4rem;
-        }
-
-        .section h2 {
-            font-size: 2.5rem;
-            font-weight: 700;
-            color: #1a1a1a;
-            margin-bottom: 2rem;
-            text-align: center;
-            position: relative;
-        }
-
-        .section h2::after {
-            content: '';
-            position: absolute;
-            bottom: -0.5rem;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 60px;
-            height: 4px;
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            border-radius: 2px;
-        }
-
-        .project-overview {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            margin-bottom: 4rem;
-        }
-
-        .overview-card {
-            background: linear-gradient(135deg, #f8fafc, #e2e8f0);
-            padding: 2rem;
-            border-radius: 1rem;
-            border-left: 4px solid #667eea;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .overview-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
-        }
-
-        .overview-card h3 {
-            font-size: 1.3rem;
-            font-weight: 600;
-            color: #1a1a1a;
-            margin-bottom: 1rem;
-        }
-
-        .overview-card p {
-            color: #64748b;
-            line-height: 1.7;
-        }
-
-        /* Technologies Grid */
-        .tech-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 1.5rem;
-            margin: 3rem 0;
-        }
-
-        .tech-category {
-            background: linear-gradient(135deg, #fff, #f8fafc);
-            border: 1px solid #e2e8f0;
-            border-radius: 1rem;
-            padding: 2rem;
-            transition: all 0.3s ease;
             position: relative;
             overflow: hidden;
         }
 
-        .tech-category::before {
+        .header::before {
             content: '';
             position: absolute;
             top: 0;
             left: 0;
             right: 0;
-            height: 4px;
-            background: linear-gradient(135deg, #667eea, #764ba2);
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            opacity: 0.3;
         }
 
-        .tech-category:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        .header-content {
+            position: relative;
+            z-index: 1;
         }
 
-        .tech-category h4 {
-            color: #1a1a1a;
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #fff, var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header p {
             font-size: 1.2rem;
-            margin-bottom: 1.5rem;
-            font-weight: 600;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
         }
 
-        .tech-list {
+        .project-info {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1rem;
+            border-radius: 10px;
+            margin-top: 2rem;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Language Toggle */
+        .language-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            display: flex;
+            gap: 10px;
+        }
+
+        .lang-btn {
+            padding: 8px 16px;
+            background: var(--primary-color);
+            border: none;
+            border-radius: 20px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .lang-btn.active {
+            background: var(--accent-color);
+            transform: scale(1.1);
+        }
+
+        /* Navigation */
+        .nav {
+            background: var(--card-bg);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+        }
+
+        .nav-list {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-link {
+            color: var(--text-gray);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Sections */
+        .section {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Grid */
+        .grid {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .grid-2 {
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        }
+
+        .grid-3 {
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        }
+
+        /* Technologies */
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .tech-card {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .tech-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.3);
+        }
+
+        .tech-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        /* Images */
+        .image-container {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            margin: 2rem 0;
+        }
+
+        .project-image {
+            width: 100%;
+            height: auto;
+            transition: transform 0.3s ease;
+        }
+
+        .project-image:hover {
+            transform: scale(1.05);
+        }
+
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .mobile-screenshot {
+            max-width: 300px;
+            margin: 0 auto;
+            display: block;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        /* Team Section */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .team-card {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .team-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(102, 126, 234, 0.4);
+        }
+
+        .team-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+
+        .team-name {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .team-role {
+            opacity: 0.9;
+            font-style: italic;
+        }
+
+        /* Features */
+        .feature-list {
             list-style: none;
             padding: 0;
         }
 
-        .tech-list li {
-            padding: 0.7rem 0;
-            border-bottom: 1px solid #f1f5f9;
-            font-size: 0.95rem;
-            color: #475569;
-            transition: color 0.2s ease;
-        }
-
-        .tech-list li:last-child {
-            border-bottom: none;
-        }
-
-        .tech-list li::before {
-            content: "→";
-            color: #667eea;
-            font-weight: bold;
-            margin-right: 0.5rem;
-        }
-
-        .tech-list li:hover {
-            color: #1a1a1a;
-        }
-
-        /* Gallery Section */
-        .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-            gap: 1.5rem;
-            margin-top: 2rem;
-        }
-
-        .gallery-item {
-            background: linear-gradient(135deg, #fff, #f8fafc);
-            border: 1px solid #e2e8f0;
-            border-radius: 1rem;
+        .feature-item {
+            background: rgba(255,255,255,0.05);
+            margin: 1rem 0;
             padding: 1.5rem;
-            text-align: center;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            cursor: pointer;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .gallery-item::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 3px;
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            transform: scaleX(0);
-            transition: transform 0.3s ease;
-        }
-
-        .gallery-item:hover::before {
-            transform: scaleX(1);
-        }
-
-        .gallery-item:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
-        }
-
-        .gallery-item-icon {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-            display: block;
-        }
-
-        .gallery-item[data-type="interface"] .gallery-item-icon::before { content: '💻'; }
-        .gallery-item[data-type="diagram"] .gallery-item-icon::before { content: '📊'; }
-        .gallery-item[data-type="ui"] .gallery-item-icon::before { content: '🎨'; }
-
-        .gallery-item-title {
-            font-size: 1rem;
-            color: #1a1a1a;
-            font-weight: 500;
-            line-height: 1.4;
-        }
-
-        /* Video Section */
-        .video-section {
-            text-align: center;
-            background: linear-gradient(135deg, #f8fafc, #e2e8f0);
-            padding: 3rem;
-            border-radius: 1rem;
-            margin: 3rem 0;
-        }
-
-        .video-container {
-            position: relative;
-            max-width: 800px;
-            margin: 2rem auto 0;
-            padding-bottom: 56.25%;
-            height: 0;
-            border-radius: 1rem;
-            overflow: hidden;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
-        }
-
-        .video-container iframe {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-        }
-
-        /* CTA Section */
-        .cta-section {
-            text-align: center;
-            padding: 4rem 2rem;
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            color: white;
-            border-radius: 1rem;
-            margin: 3rem 0;
-        }
-
-        .cta-buttons {
-            display: flex;
-            justify-content: center;
-            gap: 1rem;
-            margin-top: 2rem;
-            flex-wrap: wrap;
-        }
-
-        .btn {
-            padding: 1rem 2rem;
-            border: none;
-            border-radius: 50px;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
+            border-radius: 10px;
+            border-left: 4px solid var(--accent-color);
             transition: all 0.3s ease;
-            text-decoration: none;
-            display: inline-block;
         }
 
-        .btn-primary {
-            background: white;
-            color: #667eea;
+        .feature-item:hover {
+            background: rgba(255,255,255,0.1);
+            transform: translateX(10px);
         }
 
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-        }
-
-        .btn-secondary {
-            background: transparent;
-            color: white;
-            border: 2px solid white;
-        }
-
-        .btn-secondary:hover {
-            background: white;
-            color: #667eea;
+        .feature-icon {
+            color: var(--success-color);
+            margin-right: 1rem;
+            font-size: 1.2rem;
         }
 
         /* Footer */
         .footer {
+            background: var(--dark-bg);
             text-align: center;
-            padding: 3rem;
-            color: #eeeeee;
-            border-top: 1px solid #e2e8f0;
-        }
-
-        /* Modal */
-        .modal {
-            display: none;
-            position: fixed;
-            z-index: 1000;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0, 0, 0, 0.8);
-            backdrop-filter: blur(5px);
-        }
-
-        .modal-content {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            background: white;
-            border-radius: 1rem;
-            padding: 2rem;
-            text-align: center;
-            max-width: 500px;
-            width: 90%;
-            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
-        }
-
-        .close {
-            position: absolute;
-            top: 1rem;
-            right: 1.5rem;
-            color: #64748b;
-            font-size: 2rem;
-            font-weight: bold;
-            cursor: pointer;
-            transition: color 0.2s ease;
-        }
-
-        .close:hover {
-            color: #1a1a1a;
-        }
-
-        /* Language Content */
-        .lang-content {
-            display: none;
-        }
-
-        .lang-content.active {
-            display: block;
+            padding: 3rem 0;
+            border-top: 1px solid rgba(255,255,255,0.1);
         }
 
         /* Responsive */
         @media (max-width: 768px) {
-            .container {
-                padding: 0 1rem;
+            .header h1 {
+                font-size: 2rem;
             }
-
-            .hero {
-                padding: 4rem 0 2rem;
+            
+            .nav-list {
+                gap: 1rem;
             }
-
-            .content {
-                padding: 2rem 0;
+            
+            .section-title {
+                font-size: 2rem;
             }
-
-            .language-selector {
+            
+            .language-toggle {
                 position: relative;
                 top: auto;
                 right: auto;
-                margin: 1rem auto;
                 justify-content: center;
-            }
-
-            .tech-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .gallery-grid {
-                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            }
-
-            .cta-buttons {
-                flex-direction: column;
-                align-items: center;
+                margin: 1rem 0;
             }
         }
 
-        /* Scroll Animation */
+        /* Animations */
         @keyframes fadeInUp {
             from {
                 opacity: 0;
@@ -488,451 +360,546 @@
             }
         }
 
-        .section {
+        .card {
             animation: fadeInUp 0.6s ease-out;
         }
-        /* Modal */
-.modal-content {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    background: white;
-    border-radius: 1rem;
-    padding: 2rem;
-    text-align: center;
-    max-width: 90%;
-    max-height: 90vh;
-    width: auto;
-    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
-    overflow-y: auto;
-}
 
-#modal-image-container {
-    margin: 1rem 0;
-    text-align: center;
-}
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
 
-#modal-image {
-    max-width: 100%;
-    max-height: 70vh;
-    border-radius: 0.5rem;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-    border: 1px solid #e2e8f0;
-}
+        ::-webkit-scrollbar-track {
+            background: var(--dark-bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-color);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--secondary-color);
+        }
     </style>
 </head>
 <body>
-    <!-- Language Selector -->
-    <div class="language-selector">
-        <button class="lang-btn active" onclick="switchLanguage('fr')" data-lang="fr">Français</button>
-        <button class="lang-btn" onclick="switchLanguage('en')" data-lang="en">English</button>
+    <!-- Language Toggle -->
+    <div class="language-toggle">
+        <button class="lang-btn active" onclick="setLanguage('fr')">FR</button>
+        <button class="lang-btn" onclick="setLanguage('en')">EN</button>
     </div>
 
-    <!-- French Content -->
-    <div class="lang-content active" id="content-fr">
-        <!-- Hero Section -->
-        <section class="hero">
-            <div class="container">
-                <h1>Swiftcart</h1>
-                <p class="subtitle">Plateforme e-commerce intelligente pour la Tunisie</p>
-                <div class="tech-stack">
-                    <span class="tech-badge">React.js</span>
-                    <span class="tech-badge">Node.js</span>
-                    <span class="tech-badge">PostgreSQL</span>
-                    <span class="tech-badge">Flouci API</span>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <h1 data-fr="Système de Détection d'Intrus Intelligent" data-en="Intelligent Intrusion Detection System">Système de Détection d'Intrus Intelligent</h1>
+                <p data-fr="Un système IoT avancé combinant vision par ordinateur, intelligence artificielle et notifications mobiles pour une sécurité optimale" data-en="An advanced IoT system combining computer vision, artificial intelligence and mobile notifications for optimal security">Un système IoT avancé combinant vision par ordinateur, intelligence artificielle et notifications mobiles pour une sécurité optimale</p>
+                <div class="project-info">
+                    <p data-fr="Projet réalisé dans le cadre du cours de MINI PROJET SYSTÈME À MICROPROCESSEURS" data-en="Project carried out as part of the MINI PROJECT MICROPROCESSOR SYSTEMS course">Projet réalisé dans le cadre du cours de MINI PROJET SYSTÈME À MICROPROCESSEURS</p>
+                    <p data-fr="1ère année d'Ingénierie Informatique - Classe 1ING4 - Année universitaire 2024/2025" data-en="1st year Computer Engineering - Class 1ING4 - Academic year 2024/2025">1ère année d'Ingénierie Informatique - Classe 1ING4 - Année universitaire 2024/2025</p>
                 </div>
             </div>
-        </section>
+        </div>
+    </header>
 
-        <!-- Main Content -->
-        <div class="content">
-            <div class="container">
-                <!-- Project Overview -->
-                <section class="section">
-                    <h2>Vue d'ensemble du projet</h2>
-                    <div class="project-overview">
-                        <div class="overview-card">
-                            <h3>🎯 Objectif</h3>
-                            <p>Créer une plateforme e-commerce moderne permettant aux commerçants tunisiens de digitaliser leurs activités et offrir une expérience d'achat optimale aux clients.</p>
-                        </div>
-                        <div class="overview-card">
-                            <h3>⚡ Fonctionnalités</h3>
-                            <p>Gestion de boutiques, système de paiement Flouci, géolocalisation, tableau de bord analytique, recherche intelligente avec filtres multicritères.</p>
-                        </div>
-                        <div class="overview-card">
-                            <h3>🚀 Innovation</h3>
-                            <p>Architecture moderne client-serveur, interface intuitive React.js, intégration de l'API de paiement mobile tunisienne Flouci.</p>
-                        </div>
-                    </div>
-                </section>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="container">
+            <ul class="nav-list">
+                <li><a href="#overview" class="nav-link" data-fr="Aperçu" data-en="Overview">Aperçu</a></li>
+                <li><a href="#technologies" class="nav-link" data-fr="Technologies" data-en="Technologies">Technologies</a></li>
+                <li><a href="#hardware" class="nav-link" data-fr="Matériel" data-en="Hardware">Matériel</a></li>
+                <li><a href="#ai" class="nav-link" data-fr="Intelligence Artificielle" data-en="Artificial Intelligence">Intelligence Artificielle</a></li>
+                <li><a href="#mobile" class="nav-link" data-fr="Application Mobile" data-en="Mobile App">Application Mobile</a></li>
+                <li><a href="#team" class="nav-link" data-fr="Équipe" data-en="Team">Équipe</a></li>
+            </ul>
+        </div>
+    </nav>
 
-                <!-- Technologies -->
-                <section class="section">
-                    <h2>Stack technique</h2>
-                    <div class="tech-grid">
-                        <div class="tech-category">
-                            <h4>Frontend</h4>
-                            <ul class="tech-list">
-                                <li>React.js - Interface utilisateur</li>
-                                <li>HTML5 / CSS3 - Structure et style</li>
-                                <li>JavaScript ES6+ - Logique métier</li>
-                                <li>React Router - Navigation</li>
-                                <li>Axios - Requêtes HTTP</li>
-                            </ul>
-                        </div>
-                        <div class="tech-category">
-                            <h4>Backend</h4>
-                            <ul class="tech-list">
-                                <li>Node.js - Environnement serveur</li>
-                                <li>Express.js - Framework web</li>
-                                <li>JWT - Authentification sécurisée</li>
-                                <li>Nodemailer - Service email</li>
-                            </ul>
-                        </div>
-                        <div class="tech-category">
-                            <h4>Base de données</h4>
-                            <ul class="tech-list">
-                                <li>PostgreSQL - SGBD relationnel</li>
-                            </ul>
-                        </div>
-                        <div class="tech-category">
-                            <h4>APIs & Services</h4>
-                            <ul class="tech-list">
-                                <li>API Flouci - Paiement mobile</li>
-                                <li>Google Maps API - Cartographie</li>
-                                <li>React Leaflet - Géolocalisation</li>
-                            </ul>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- Documentation -->
-               <!-- Dans la version française -->
-<section class="section">
-    <h2>Documentation & Interfaces</h2>
-    <div class="gallery-grid">
-        <div class="gallery-item" data-type="diagram" onclick="openModal('Diagramme de cas d\'utilisation général', 'images/Diagramme de cas d’utilisation général.svg')">
-            <div class="gallery-item-icon"></div>
-            <div class="gallery-item-title">Cas d'utilisation général</div>
-        </div>
-        <div class="gallery-item" data-type="diagram" onclick="openModal('Diagramme de classes', 'images/Diagramme de classes.svg')">
-            <div class="gallery-item-icon"></div>
-            <div class="gallery-item-title">Diagramme de classes</div>
-        </div>
-        <div class="gallery-item" data-type="interface" onclick="openModal('Interface d\'inscription', 'images/Interface d\'inscription.png')">
-            <div class="gallery-item-icon"></div>
-            <div class="gallery-item-title">Interface d'inscription</div>
-        </div>
-        <div class="gallery-item" data-type="interface" onclick="openModal('Interface principale', 'images/Interface principale de site .jpeg')">
-            <div class="gallery-item-icon"></div>
-            <div class="gallery-item-title">Page d'accueil</div>
-        </div>
-        <div class="gallery-item" data-type="interface" onclick="openModal('Création de boutique', 'images/Interface de création de boutique.png')">
-            <div class="gallery-item-icon"></div>
-            <div class="gallery-item-title">Création boutique</div>
-        </div>
-        <div class="gallery-item" data-type="interface" onclick="openModal('Panier d\'achat', 'images/Interface de gestion du panier.png')">
-            <div class="gallery-item-icon"></div>
-            <div class="gallery-item-title">Panier d'achat</div>
-        </div>
-        <div class="gallery-item" data-type="interface" onclick="openModal('Paiement Flouci', 'images/Interface de paiement avec Flouci.png')">
-            <div class="gallery-item-icon"></div>
-            <div class="gallery-item-title">Paiement Flouci</div>
-        </div>
-        <div class="gallery-item" data-type="interface" onclick="openModal('Localisation des magasins', 'images/Interface du map et de localisation des magasins.png')">
-            <div class="gallery-item-icon"></div>
-            <div class="gallery-item-title">Localisation magasins</div>
-        </div>
-    </div>
-</section>
-
-                <!-- Video Demo -->
-                <section class="section">
-                    <div class="video-section">
-                        <h2 style="margin-bottom: 1rem;">Démonstration en vidéo</h2>
-                        <p>Découvrez toutes les fonctionnalités de Swiftcart en action</p>
-                        <div class="video-container">
-                            <iframe src="https://www.youtube.com/embed/msrUjk02SLU" 
-                                    title="Démonstration Swiftcart" 
-                                    frameborder="0" 
-                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                                    allowfullscreen>
-                            </iframe>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- CTA Section -->
-                <section class="cta-section">
-                    <h2 style="color: white; margin-bottom: 1rem;">Intéressé par ce projet ?</h2>
-                    <p>N'hésitez pas à me contacter pour discuter de collaboration ou pour en savoir plus sur ce projet.</p>
-                    <div class="cta-buttons">
-                        <a href="#" class="btn btn-primary">Voir le code source</a>
-                        <a href="#" class="btn btn-secondary">Me contacter</a>
-                    </div>
-                </section>
-            </div>
-        </div>
-
-        <!-- Footer -->
-        <footer class="footer">
-            <div class="container">
-                <p><strong>Développé par :</strong> Montassar Tayachi & Yassine Makhlouf</p>
-                <p><strong>Entreprise :</strong> Bee Coders • <strong>Année :</strong> 2025</p>
-            </div>
-        </footer>
-    </div>
-
-    <!-- English Content -->
-    <div class="lang-content" id="content-en">
-        <!-- Hero Section -->
-        <section class="hero">
-            <div class="container">
-                <h1>Swiftcart</h1>
-                <p class="subtitle">Intelligent e-commerce platform for Tunisia</p>
-                <div class="tech-stack">
-                    <span class="tech-badge">React.js</span>
-                    <span class="tech-badge">Node.js</span>
-                    <span class="tech-badge">PostgreSQL</span>
-                    <span class="tech-badge">Flouci API</span>
+    <!-- Overview Section -->
+    <section id="overview" class="section">
+        <div class="container">
+            <h2 class="section-title" data-fr="Aperçu du Projet" data-en="Project Overview">Aperçu du Projet</h2>
+            <div class="grid grid-2">
+                <div class="card">
+                    <h3 data-fr="🎯 Objectif" data-en="🎯 Objective">🎯 Objectif</h3>
+                    <p data-fr="Développer un système de surveillance intelligent capable de détecter automatiquement les intrusions, d'analyser les images capturées via IA, et d'envoyer des alertes instantanées sur mobile." data-en="Develop an intelligent surveillance system capable of automatically detecting intrusions, analyzing captured images via AI, and sending instant alerts on mobile.">Développer un système de surveillance intelligent capable de détecter automatiquement les intrusions, d'analyser les images capturées via IA, et d'envoyer des alertes instantanées sur mobile.</p>
+                </div>
+                <div class="card">
+                    <h3 data-fr="⚡ Fonctionnalités Clés" data-en="⚡ Key Features">⚡ Fonctionnalités Clés</h3>
+                    <ul class="feature-list">
+                        <li class="feature-item">
+                            <span class="feature-icon">✅</span>
+                            <span data-fr="Détection de mouvement en temps réel" data-en="Real-time motion detection">Détection de mouvement en temps réel</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon">✅</span>
+                            <span data-fr="Reconnaissance faciale par IA" data-en="AI facial recognition">Reconnaissance faciale par IA</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon">✅</span>
+                            <span data-fr="Notifications mobiles instantanées" data-en="Instant mobile notifications">Notifications mobiles instantanées</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon">✅</span>
+                            <span data-fr="Interface utilisateur intuitive" data-en="Intuitive user interface">Interface utilisateur intuitive</span>
+                        </li>
+                    </ul>
                 </div>
             </div>
-        </section>
+        </div>
+    </section>
 
-        <!-- Main Content -->
-        <div class="content">
-            <div class="container">
-                <!-- Project Overview -->
-                <section class="section">
-                    <h2>Project Overview</h2>
-                    <div class="project-overview">
-                        <div class="overview-card">
-                            <h3>🎯 Objective</h3>
-                            <p>Create a modern e-commerce platform enabling Tunisian merchants to digitize their activities and provide an optimal shopping experience for customers.</p>
-                        </div>
-                        <div class="overview-card">
-                            <h3>⚡ Features</h3>
-                            <p>Store management, Flouci payment system, geolocation, analytical dashboard, intelligent search with multi-criteria filters.</p>
-                        </div>
-                        <div class="overview-card">
-                            <h3>🚀 Innovation</h3>
-                            <p>Modern client-server architecture, intuitive React.js interface, integration of Tunisian mobile payment API Flouci.</p>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- Technologies -->
-                <section class="section">
-                    <h2>Tech Stack</h2>
-                    <div class="tech-grid">
-                        <div class="tech-category">
-                            <h4>Frontend</h4>
-                            <ul class="tech-list">
-                                <li>React.js - User interface</li>
-                                <li>HTML5 / CSS3 - Structure and styling</li>
-                                <li>JavaScript ES6+ - Business logic</li>
-                                <li>React Router - Navigation</li>
-                                <li>Axios - HTTP requests</li>
-                            </ul>
-                        </div>
-                        <div class="tech-category">
-                            <h4>Backend</h4>
-                            <ul class="tech-list">
-                                <li>Node.js - Server environment</li>
-                                <li>Express.js - Web framework</li>
-                                <li>JWT - Secure authentication</li>
-                                <li>Nodemailer - Email service</li>
-                            </ul>
-                        </div>
-                        <div class="tech-category">
-                            <h4>Database</h4>
-                            <ul class="tech-list">
-                                <li>PostgreSQL - Relational DBMS</li>
-                            </ul>
-                        </div>
-                        <div class="tech-category">
-                            <h4>APIs & Services</h4>
-                            <ul class="tech-list">
-                                <li>Flouci API - Mobile payment</li>
-                                <li>Google Maps API - Mapping</li>
-                                <li>React Leaflet - Geolocation</li>
-                            </ul>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- Documentation -->
-                <section class="section">
-    <h2>Documentation & Interfaces</h2>
-    <div class="gallery-grid">
-        <div class="gallery-item" data-type="diagram" onclick="openModal('General use case diagram', 'images/Diagramme de cas d’utilisation général.svg')">
-            <div class="gallery-item-icon"></div>
-            <div class="gallery-item-title">General use cases</div>
-        </div>
-        <div class="gallery-item" data-type="diagram" onclick="openModal('Class diagram', 'images/Diagramme de classes.svg')">
-            <div class="gallery-item-icon"></div>
-            <div class="gallery-item-title">Class diagram</div>
-        </div>
-        <div class="gallery-item" data-type="interface" onclick="openModal('Registration interface', 'images/Interface d\'inscription.png')">
-            <div class="gallery-item-icon"></div>
-            <div class="gallery-item-title">Registration interface</div>
-        </div>
-        <div class="gallery-item" data-type="interface" onclick="openModal('Homepage', 'images/Interface principale de site .jpeg')">
-            <div class="gallery-item-icon"></div>
-            <div class="gallery-item-title">Homepage</div>
-        </div>
-        <div class="gallery-item" data-type="interface" onclick="openModal('Store creation', 'images/Interface de création de boutique.png')">
-            <div class="gallery-item-icon"></div>
-            <div class="gallery-item-title">Store creation</div>
-        </div>
-        <div class="gallery-item" data-type="interface" onclick="openModal('Shopping cart', 'images/Interface de gestion du panier.png')">
-            <div class="gallery-item-icon"></div>
-            <div class="gallery-item-title">Shopping cart</div>
-        </div>
-        <div class="gallery-item" data-type="interface" onclick="openModal('Flouci payment', 'images/Interface de paiement avec Flouci.png')">
-            <div class="gallery-item-icon"></div>
-            <div class="gallery-item-title">Flouci payment</div>
-        </div>
-        <div class="gallery-item" data-type="interface" onclick="openModal('Stores location', 'images/Interface du map et de localisation des magasins.png')">
-            <div class="gallery-item-icon"></div>
-            <div class="gallery-item-title">Stores location</div>
-        </div>
-    </div>
-</section>
-
-                <!-- Video Demo -->
-                <section class="section">
-                    <div class="video-section">
-                        <h2 style="margin-bottom: 1rem;">Video Demonstration</h2>
-                        <p>Discover all Swiftcart features in action</p>
-                        <div class="video-container">
-                            <iframe src="https://www.youtube.com/embed/msrUjk02SLU" 
-                                    title="Swiftcart Demonstration" 
-                                    frameborder="0" 
-                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                                    allowfullscreen>
-                            </iframe>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- CTA Section -->
-                <section class="cta-section">
-                    <h2 style="color: white; margin-bottom: 1rem;">Interested in this project?</h2>
-                    <p>Feel free to contact me to discuss collaboration or to learn more about this project.</p>
-                    <div class="cta-buttons">
-                        <a href="#" class="btn btn-primary">View source code</a>
-                        <a href="#" class="btn btn-secondary">Contact me</a>
-                    </div>
-                </section>
+    <!-- Technologies Section -->
+    <section id="technologies" class="section">
+        <div class="container">
+            <h2 class="section-title" data-fr="Technologies Utilisées" data-en="Technologies Used">Technologies Utilisées</h2>
+            <div class="tech-grid">
+                <div class="tech-card">
+                    <span class="tech-icon">🐍</span>
+                    <h3>Python</h3>
+                    <p data-fr="Traitement embarqué sur Raspberry Pi" data-en="Embedded processing on Raspberry Pi">Traitement embarqué sur Raspberry Pi</p>
+                </div>
+                <div class="tech-card">
+                    <span class="tech-icon">📱</span>
+                    <h3>Flutter</h3>
+                    <p data-fr="Application mobile cross-platform" data-en="Cross-platform mobile application">Application mobile cross-platform</p>
+                </div>
+                <div class="tech-card">
+                    <span class="tech-icon">🚀</span>
+                    <h3>Node.js</h3>
+                    <p data-fr="Serveur backend performant" data-en="High-performance backend server">Serveur backend performant</p>
+                </div>
+                <div class="tech-card">
+                    <span class="tech-icon">🧠</span>
+                    <h3>TensorFlow</h3>
+                    <p data-fr="Intelligence artificielle et vision" data-en="Artificial intelligence and vision">Intelligence artificielle et vision</p>
+                </div>
+                <div class="tech-card">
+                    <span class="tech-icon">🔥</span>
+                    <h3>Firebase</h3>
+                    <p data-fr="Notifications temps réel" data-en="Real-time notifications">Notifications temps réel</p>
+                </div>
+                <div class="tech-card">
+                    <span class="tech-icon">👁️</span>
+                    <h3>OpenCV</h3>
+                    <p data-fr="Traitement d'images avancé" data-en="Advanced image processing">Traitement d'images avancé</p>
+                </div>
             </div>
         </div>
+    </section>
 
-        <!-- Footer -->
-        <footer class="footer">
-            <div class="container">
-                <p><strong>Developed by:</strong> Montassar Tayachi & Yassine Makhlouf</p>
-                <p><strong>Company:</strong> Bee Coders • <strong>Year:</strong> 2025</p>
+    <!-- Hardware Section -->
+    <section id="hardware" class="section">
+        <div class="container">
+            <h2 class="section-title" data-fr="Configuration Matérielle" data-en="Hardware Configuration">Configuration Matérielle</h2>
+            <div class="grid grid-3">
+                <div class="card">
+                    <div class="image-container">
+                        <img src="images/Raspberry Pi 4 model B.png" alt="Raspberry Pi 4" class="project-image">
+                    </div>
+                    <h3>Raspberry Pi 4 Model B</h3>
+                    <p data-fr="Cœur du système embarqué, contrôle tous les composants et traite les données en temps réel" data-en="Heart of the embedded system, controls all components and processes data in real time">Cœur du système embarqué, contrôle tous les composants et traite les données en temps réel</p>
+                </div>
+                <div class="card">
+                    <div class="image-container">
+                        <img src="images/Capteur de mouvement PIR HC-SR501.png" alt="Capteur PIR" class="project-image">
+                    </div>
+                    <h3>Capteur PIR HC-SR501</h3>
+                    <p data-fr="Détection de mouvement infrarouge avec portée ajustable et faible consommation" data-en="Infrared motion detection with adjustable range and low consumption">Détection de mouvement infrarouge avec portée ajustable et faible consommation</p>
+                </div>
+                <div class="card">
+                    <div class="image-container">
+                        <img src="images/caméra Raspberry Pi V2.png" alt="Caméra Pi V2" class="project-image">
+                    </div>
+                    <h3>Caméra Raspberry Pi V2</h3>
+                    <p data-fr="Module caméra HD 8MP pour capture d'images haute qualité en 1080p" data-en="HD 8MP camera module for high quality 1080p image capture">Module caméra HD 8MP pour capture d'images haute qualité en 1080p</p>
+                </div>
             </div>
-        </footer>
-    </div>
-
-    <!-- Modal -->
-   <!-- Modal -->
-<div id="modal" class="modal">
-    <div class="modal-content">
-        <span class="close" onclick="closeModal()">&times;</span>
-        <h3 id="modal-title">Titre</h3>
-        <div id="modal-image-container">
-            <img id="modal-image" src="" alt="" style="max-width: 100%; max-height: 70vh; border-radius: 0.5rem; margin: 1rem 0;">
         </div>
-        <p id="modal-description">Cette fonctionnalité sera disponible prochainement avec les captures d'écran détaillées.</p>
-    </div>
-</div>
+    </section>
 
-<script>
-    // Language switching
-    function switchLanguage(lang) {
-        // Hide all content
-        document.querySelectorAll('.lang-content').forEach(content => {
-            content.classList.remove('active');
-        });
-        
-        // Show selected language content
-        document.getElementById(`content-${lang}`).classList.add('active');
-        
-        // Update buttons
-        document.querySelectorAll('.lang-btn').forEach(btn => {
-            btn.classList.remove('active');
-        });
-        document.querySelector(`[data-lang="${lang}"]`).classList.add('active');
-        
-        // Update document language
-        document.documentElement.lang = lang;
-    }
+    <!-- AI Section -->
+    <section id="ai" class="section">
+        <div class="container">
+            <h2 class="section-title" data-fr="Intelligence Artificielle" data-en="Artificial Intelligence">Intelligence Artificielle</h2>
+            <div class="card">
+                <h3 data-fr="🎯 Modèle de Reconnaissance Faciale" data-en="🎯 Facial Recognition Model">🎯 Modèle de Reconnaissance Faciale</h3>
+                <p data-fr="Notre modèle d'IA utilise un dataset de visages de célébrités pour l'entraînement, avec une architecture optimisée pour la reconnaissance en temps réel." data-en="Our AI model uses a celebrity faces dataset for training, with an architecture optimized for real-time recognition.">Notre modèle d'IA utilise un dataset de visages de célébrités pour l'entraînement, avec une architecture optimisée pour la reconnaissance en temps réel.</p>
+                
+                <div class="grid grid-2" style="margin-top: 2rem;">
+                    <div>
+                        <h4 data-fr="📊 Caractéristiques du Modèle" data-en="📊 Model Characteristics">📊 Caractéristiques du Modèle</h4>
+                        <ul class="feature-list">
+                            <li class="feature-item">
+                                <span class="feature-icon">🔍</span>
+                                <span data-fr="Détection de visage avec OpenCV" data-en="Face detection with OpenCV">Détection de visage avec OpenCV</span>
+                            </li>
+                            <li class="feature-item">
+                                <span class="feature-icon">🖼️</span>
+                                <span data-fr="Préprocessing automatique 224x224px" data-en="Automatic preprocessing 224x224px">Préprocessing automatique 224x224px</span>
+                            </li>
+                            <li class="feature-item">
+                                <span class="feature-icon">🎯</span>
+                                <span data-fr="Classification sur 5 classes de célébrités" data-en="Classification on 5 celebrity classes">Classification sur 5 classes de célébrités</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 data-fr="⚡ Performance" data-en="⚡ Performance">⚡ Performance</h4>
+                        <ul class="feature-list">
+                            <li class="feature-item">
+                                <span class="feature-icon">⏱️</span>
+                                <span data-fr="Temps de réponse < 5 secondes" data-en="Response time < 5 seconds">Temps de réponse < 5 secondes</span>
+                            </li>
+                            <li class="feature-item">
+                                <span class="feature-icon">📈</span>
+                                <span data-fr="Précision optimisée par entraînement" data-en="Accuracy optimized by training">Précision optimisée par entraînement</span>
+                            </li>
+                            <li class="feature-item">
+                                <span class="feature-icon">🔄</span>
+                                <span data-fr="Traitement en temps réel" data-en="Real-time processing">Traitement en temps réel</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
-    // Modal functionality
-    function openModal(title, imageUrl = '') {
-        const modal = document.getElementById('modal');
-        const modalTitle = document.getElementById('modal-title');
-        const modalImage = document.getElementById('modal-image');
-        const modalImageContainer = document.getElementById('modal-image-container');
-        const modalDescription = document.getElementById('modal-description');
-        
-        modalTitle.textContent = title;
-        
-        if (imageUrl) {
-            modalImage.src = imageUrl;
-            modalImage.alt = title;
-            modalImageContainer.style.display = 'block';
-            modalDescription.style.display = 'none';
-        } else {
-            modalImageContainer.style.display = 'none';
-            modalDescription.style.display = 'block';
-        }
-        
-        modal.style.display = 'block';
-    }
-
-    function closeModal() {
-        document.getElementById('modal').style.display = 'none';
-    }
-
-    // Close modal when clicking outside
-    window.onclick = function(event) {
-        const modal = document.getElementById('modal');
-        if (event.target == modal) {
-            closeModal();
-        }
-    }
-
-    // Smooth scrolling for anchor links
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function(e) {
-            e.preventDefault();
-            document.querySelector(this.getAttribute('href')).scrollIntoView({
-                behavior: 'smooth'
-            });
-        });
-    });
-
-    // Animation on scroll
-    const animateOnScroll = () => {
-        const sections = document.querySelectorAll('.section');
-        sections.forEach(section => {
-            const sectionTop = section.getBoundingClientRect().top;
-            const windowHeight = window.innerHeight;
+    <!-- Mobile App Section -->
+    <section id="mobile" class="section">
+        <div class="container">
+            <h2 class="section-title" data-fr="Application Mobile" data-en="Mobile Application">Application Mobile</h2>
+            <div class="card">
+                <h3 data-fr="📱 Interface Utilisateur Intuitive" data-en="📱 Intuitive User Interface">📱 Interface Utilisateur Intuitive</h3>
+                <p data-fr="Application développée avec Flutter offrant une expérience utilisateur fluide et des notifications en temps réel." data-en="Application developed with Flutter offering a smooth user experience and real-time notifications.">Application développée avec Flutter offrant une expérience utilisateur fluide et des notifications en temps réel.</p>
+            </div>
             
-            if (sectionTop < windowHeight - 100) {
-                section.style.animation = 'fadeInUp 0.6s ease-out forwards';
+            <div class="image-gallery">
+                <div class="card">
+                    <h4 data-fr="🔐 Interface de Connexion" data-en="🔐 Login Interface">🔐 Interface de Connexion</h4>
+                    <div class="image-container">
+                        <img src="images/interface de connect.png" alt="Interface de connexion" class="mobile-screenshot">
+                    </div>
+                </div>
+                <div class="card">
+                    <h4 data-fr="🏠 Tableau de Bord Principal" data-en="🏠 Main Dashboard">🏠 Tableau de Bord Principal</h4>
+                    <div class="image-container">
+                        <img src="images/interface de application.png" alt="Interface principale" class="mobile-screenshot">
+                    </div>
+                </div>
+                <div class="card">
+                    <h4 data-fr="📋 Liste des Détections" data-en="📋 Detection List">📋 Liste des Détections</h4>
+                    <div class="image-container">
+                        <img src="images/interface de consulter les listes de image détecter.png" alt="Liste des détections" class="mobile-screenshot">
+                    </div>
+                </div>
+                <div class="card">
+                    <h4 data-fr="🖼️ Consultation des Images" data-en="🖼️ Image Consultation">🖼️ Consultation des Images</h4>
+                    <div class="image-container">
+                        <img src="images/interface de consulter les image détecter.png" alt="Consultation des images" class="mobile-screenshot">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team" class="section">
+        <div class="container">
+            <h2 class="section-title" data-fr="Notre Équipe" data-en="Our Team">Notre Équipe</h2>
+            <div class="team-grid">
+                <div class="team-card">
+                    <div class="team-avatar">👨‍💻</div>
+                    <div class="team-name">Thamer El Heni</div>
+                    <div class="team-role" data-fr="Développement IoT & Systèmes Embarqués" data-en="IoT Development & Embedded Systems">Développement IoT & Systèmes Embarqués</div>
+                </div>
+                <div class="team-card">
+                    <div class="team-avatar">🤖</div>
+                    <div class="team-name">Youssef Ben Rhaiem</div>
+                    <div class="team-role" data-fr="Intelligence Artificielle & Machine Learning" data-en="Artificial Intelligence & Machine Learning">Intelligence Artificielle & Machine Learning</div>
+                </div>
+                <div class="team-card">
+                    <div class="team-avatar">⚙️</div>
+                    <div class="team-name">Montassar Tayachi</div>
+                    <div class="team-role" data-fr="Développement Serveur Backend (Node.js)" data-en="Backend Server Development (Node.js)">Développement Serveur Backend (Node.js)</div>
+                </div>
+                <div class="team-card">
+                    <div class="team-avatar">📱</div>
+                    <div class="team-name">Nermine Bouzidi</div>
+                    <div class="team-role" data-fr="Développement Application Mobile (Flutter)" data-en="Mobile Application Development (Flutter)">Développement Application Mobile (Flutter)</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Conclusion Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title" data-fr="Conclusion & Perspectives" data-en="Conclusion & Perspectives">Conclusion & Perspectives</h2>
+            <div class="grid grid-2">
+                <div class="card">
+                    <h3 data-fr="🎯 Objectifs Atteints" data-en="🎯 Achieved Objectives">🎯 Objectifs Atteints</h3>
+                    <ul class="feature-list">
+                        <li class="feature-item">
+                            <span class="feature-icon">✅</span>
+                            <span data-fr="Détection de mouvement en temps réel efficace" data-en="Efficient real-time motion detection">Détection de mouvement en temps réel efficace</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon">✅</span>
+                            <span data-fr="Reconnaissance faciale par IA fonctionnelle" data-en="Functional AI facial recognition">Reconnaissance faciale par IA fonctionnelle</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon">✅</span>
+                            <span data-fr="Notifications mobiles sécurisées" data-en="Secure mobile notifications">Notifications mobiles sécurisées</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon">✅</span>
+                            <span data-fr="Interface utilisateur intuitive et responsive" data-en="Intuitive and responsive user interface">Interface utilisateur intuitive et responsive</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3 data-fr="🚀 Améliorations Futures" data-en="🚀 Future Improvements">🚀 Améliorations Futures</h3>
+                    <ul class="feature-list">
+                        <li class="feature-item">
+                            <span class="feature-icon">🔮</span>
+                            <span data-fr="Reconnaissance faciale biométrique (FaceNet)" data-en="Biometric facial recognition (FaceNet)">Reconnaissance faciale biométrique (FaceNet)</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon">⚡</span>
+                            <span data-fr="Optimisation du temps de réponse" data-en="Response time optimization">Optimisation du temps de réponse</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon">📊</span>
+                            <span data-fr="Réduction des faux positifs" data-en="False positive reduction">Réduction des faux positifs</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-icon">🌐</span>
+                            <span data-fr="Interface web de gestion avancée" data-en="Advanced web management interface">Interface web de gestion avancée</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="card" style="margin-top: 2rem; text-align: center;">
+                <h3 data-fr="💡 Impact du Projet" data-en="💡 Project Impact">💡 Impact du Projet</h3>
+                <p data-fr="Ce projet démontre l'intégration réussie de technologies IoT modernes, d'intelligence artificielle et de développement mobile pour créer une solution de sécurité complète et accessible. Il illustre parfaitement l'application pratique des connaissances acquises en ingénierie des systèmes embarqués." data-en="This project demonstrates the successful integration of modern IoT technologies, artificial intelligence and mobile development to create a complete and accessible security solution. It perfectly illustrates the practical application of knowledge acquired in embedded systems engineering.">Ce projet démontre l'intégration réussie de technologies IoT modernes, d'intelligence artificielle et de développement mobile pour créer une solution de sécurité complète et accessible. Il illustre parfaitement l'application pratique des connaissances acquises en ingénierie des systèmes embarqués.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p data-fr="© 2024/2025 - Projet Système de Détection d'Intrus - Institut Supérieur d'Informatique, Université Tunis El Manar" data-en="© 2024/2025 - Intrusion Detection System Project - Higher Institute of Computer Science, University of Tunis El Manar">© 2024/2025 - Projet Système de Détection d'Intrus - Institut Supérieur d'Informatique, Université Tunis El Manar</p>
+            <p data-fr="Encadré par M. Wassim ARFA" data-en="Supervised by Mr. Wassim ARFA">Encadré par M. Wassim ARFA</p>
+        </div>
+    </footer>
+
+    <script>
+        // Language switching functionality
+        let currentLanguage = 'fr';
+
+        function setLanguage(lang) {
+            currentLanguage = lang;
+            
+            // Update button states
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelector(`[onclick="setLanguage('${lang}')"]`).classList.add('active');
+
+            // Update all translatable elements
+            document.querySelectorAll('[data-fr][data-en]').forEach(element => {
+                const text = element.getAttribute(`data-${lang}`);
+                if (text) {
+                    element.textContent = text;
+                }
+            });
+
+            // Store language preference
+            localStorage.setItem('preferred-language', lang);
+        }
+
+        // Load saved language preference
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedLang = localStorage.getItem('preferred-language');
+            if (savedLang && savedLang !== 'fr') {
+                setLanguage(savedLang);
+            }
+
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetSection = document.querySelector(targetId);
+                    if (targetSection) {
+                        targetSection.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+
+            // Add scroll effect to cards
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+
+            // Observe all cards
+            document.querySelectorAll('.card').forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+                card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(card);
+            });
+
+            // Add parallax effect to header
+            window.addEventListener('scroll', function() {
+                const scrolled = window.pageYOffset;
+                const header = document.querySelector('.header');
+                if (header) {
+                    header.style.transform = `translateY(${scrolled * 0.5}px)`;
+                }
+            });
+
+            // Add hover effects to images
+            document.querySelectorAll('.project-image, .mobile-screenshot').forEach(img => {
+                img.addEventListener('error', function() {
+                    this.style.display = 'none';
+                    const placeholder = document.createElement('div');
+                    placeholder.style.cssText = `
+                        width: 100%;
+                        height: 200px;
+                        background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        color: white;
+                        font-size: 1.2rem;
+                        border-radius: 15px;
+                    `;
+                    placeholder.textContent = '📷 Image à venir';
+                    this.parentNode.appendChild(placeholder);
+                });
+            });
+
+            // Add dynamic background particles
+            createParticles();
+        });
+
+        // Create animated background particles
+        function createParticles() {
+            const particlesContainer = document.createElement('div');
+            particlesContainer.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                pointer-events: none;
+                z-index: -1;
+            `;
+            document.body.appendChild(particlesContainer);
+
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.style.cssText = `
+                    position: absolute;
+                    width: 2px;
+                    height: 2px;
+                    background: rgba(102, 126, 234, 0.3);
+                    border-radius: 50%;
+                    animation: float ${Math.random() * 10 + 10}s infinite linear;
+                    left: ${Math.random() * 100}%;
+                    top: ${Math.random() * 100}%;
+                `;
+                particlesContainer.appendChild(particle);
+            }
+
+            // Add CSS animation for particles
+            if (!document.querySelector('#particle-animation')) {
+                const style = document.createElement('style');
+                style.id = 'particle-animation';
+                style.textContent = `
+                    @keyframes float {
+                        0% { transform: translateY(0) rotate(0deg); }
+                        100% { transform: translateY(-100vh) rotate(360deg); }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+        }
+
+        // Add typing effect to main title
+        function typeWriter(element, text, speed = 100) {
+            let i = 0;
+            element.textContent = '';
+            
+            function type() {
+                if (i < text.length) {
+                    element.textContent += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                }
+            }
+            type();
+        }
+
+        // Initialize typing effect on load
+        window.addEventListener('load', function() {
+            const mainTitle = document.querySelector('.header h1');
+            if (mainTitle) {
+                const originalText = mainTitle.textContent;
+                typeWriter(mainTitle, originalText, 80);
             }
         });
-    };
 
-    // Run on load and scroll
-    window.addEventListener('load', animateOnScroll);
-    window.addEventListener('scroll', animateOnScroll);
-</script>
+        // Add mobile menu toggle for small screens
+        function createMobileMenu() {
+            if (window.innerWidth <= 768) {
+                const nav = document.querySelector('.nav-list');
+                const toggleBtn = document.createElement('button');
+                toggleBtn.innerHTML = '☰';
+                toggleBtn.style.cssText = `
+                    display: block;
+                    background: var(--primary-color);
+                    border: none;
+                    color: white;
+                    font-size: 1.5rem;
+                    padding: 10px;
+                    border-radius: 5px;
+                    margin: 0 auto 1rem;
+                    cursor: pointer;
+                `;
+                
+                toggleBtn.addEventListener('click', function() {
+                    nav.style.display = nav.style.display === 'none' ? 'flex' : 'none';
+                });
+                
+                nav.parentNode.insertBefore(toggleBtn, nav);
+                nav.style.display = 'none';
+            }
+        }
+
+        window.addEventListener('resize', createMobileMenu);
+        createMobileMenu();
+    </script>
 </body>
 </html>
